@@ -52,33 +52,30 @@ function gacha.tos(t: {{weight: number} & {[string]: any}})
 	return result
 end
 
---- returns 3-byte hexadecimal string \
---- read as, in decimal:
+--- returns 2-byte path integer \
+--- `gacha index i`
+--- `item index j`
 --- ```
 --- key    gacha index  item index
---- bits   [000000]     [000000]
---- offset [0]          [6]
---- range  [0 .. 5]     [6 .. 11]
---- value  [0, 2^6-1]   [0, 2^6-1]
+--- bits   [00000000]   [00000000]
+--- offset [0]          [8]
+--- range  [0 .. 7]     [8 .. 15]
+--- value  [0, 2^8-1]   [0, 2^8-1]
 --- ```
 function gacha.createpath(i: number, j: number)
-	local x = bit32.replace(0, i, 0, 6)
-		  x = bit32.replace(x, j, 6, 6)
+	local x = bit32.replace(0, i, 0, 8)
+		  x = bit32.replace(x, j, 8, 8)
 
-	local hex = string.format("%x", x)
-
-	return string.rep("0", 3 - string.len(hex)) .. hex
+	return x
 end
 
---- returns, from 3-byte hexadecimal string: \
---- `gacha index`
---- `item index`
-function gacha.readpath(k: string)
-	local decimal = tonumber(k, 16) or 0
-
+--- returns, from 2-byte path integer: \
+--- `gacha index i`
+--- `item index j`
+function gacha.readpath(p: number)
 	return
-		bit32.extract(decimal, 0, 6),
-		bit32.extract(decimal, 6, 6)
+		bit32.extract(p, 0, 8),
+		bit32.extract(p, 8, 8)
 end
 
 --- writes ownership of item @ offset to gacha integer \

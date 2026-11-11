@@ -9,17 +9,13 @@ local isserver = RunService:IsServer()
 --- game-specific metrics
 local metrics = {
 	datastore = nil::DataStore?;
-	datastorekey = "gs_metrics";
+	datastorekey = "aio_metrics";
 
 	cache = {}::{[string]: { scope: string, name: string, interval: number, buckets: {number} }};
 
 	timestampid = "day";
 	interval = 60;
 }
-
-if isserver then
-	metrics.datastore = DataStoreService:GetDataStore(metrics.datastorekey)
-end
 
 --- publishes `h` to its associated global histogram \
 --- `string key`: ideally a formatted (string) timestamp \
@@ -124,6 +120,10 @@ function metrics.histogramread(h: typeof(metrics.createhistogram(...)))
 	end
 	
 	return string.format("%s\nsamples=%d, interval=%.3f, median=%.3f\nhistogram=[%s]", h.name, samples, interval, median, table.concat(toconcat, " "))
+end
+
+if isserver then
+	metrics.datastore = DataStoreService:GetDataStore(metrics.datastorekey)
 end
 
 return metrics
