@@ -14,5 +14,6 @@ return table.freeze{
 	medalapi = require(script.medalapi);
 	metrics = require(script.metrics);
 	party = require(script.party);
+	pet = require(script.pet);
 	spool = require(script.spool);
 }
