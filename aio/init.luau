@@ -8,6 +8,7 @@ return table.freeze{
 	banlist = require(script.banlist);
 	book = require(script.book);
 	bingo = require(script.bingo);
+	club = require(script.club);
 	dailies = require(script.dailies);
 	gacha = require(script.gacha);
 	medalapi = require(script.medalapi);
