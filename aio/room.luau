@@ -31,12 +31,13 @@ local room = {
 
 	walltexturecontent = Content.fromUri("rbxassetid://14812249012");
 	walltexturecolor = Color3.fromRGB(150, 350, 400);
-	walltextureheight = 64;
+	walltextureheight = 64.000;
 	walltexturetransparency = 0.800;
-	wallthickness = 2;
+	wallthickness = 2.000;
 
+	floorbordershading = Enum.AdornShading.Shaded;
 	floorborderheight = 0.200;
-	floorborderthickness = 1;
+	floorborderthickness = 1.000;
 }
 
 --- creates a room \
@@ -117,6 +118,7 @@ function room.create(params: {
 		boxhandleadornment.CFrame = cframe + floorborderoffset
 		boxhandleadornment.Size = floorbordersize
 		boxhandleadornment.Color3 = params.color or room.walltexturecolor
+		boxhandleadornment.Shading = room.floorbordershading
 		boxhandleadornment.Adornee = rootpart
 		boxhandleadornment.Parent = floorborder
 	end
