@@ -13,12 +13,12 @@ local pattern = {
 	backgroundcolor = Color3.fromRGB(255, 85, 85);
 	backgroundtransparency = 0.667;
 	backgroundthickness = 0.050;
-	bordercolor = Color3.fromRGB(255, 255, 255);
+	bordercolor = Color3.fromRGB(255, 85, 85);
 	bordertransparency = 0.000;
-	borderthickness = 0.125;
+	borderthickness = 0.250;
 	fillcolor = Color3.fromRGB(255, 255, 255);
 	filltransparency = 0.000;
-	fillthickness = 0.125;
+	fillthickness = 0.250;
 
 	cylindertilt = CFrame.fromOrientation(math.pi/2, 0, 0);
 
@@ -187,7 +187,8 @@ function pattern.squaredraw(s: typeof(pattern.square(...)), i: number)
 	end
 end
 
---- creates a circle pattern
+--- creates a circle pattern \
+--- angle arg is in degrees
 function pattern.circle(params: {
 	position: Vector3;
 	lookvector: Vector3;
@@ -238,6 +239,8 @@ function pattern.circle(params: {
 
 		border.CFrame = cframe * thisrotation * CFrame.new(0, 0, -math.lerp(params.innerradius, params.radius, 0.5))
 		border.Size = Vector3.new(pattern.borderthickness, pattern.borderthickness, pattern.borderthickness + params.radius - params.innerradius)
+
+		border.Visible = params.angle < 360
 
 		result["border" .. tostring(i == -1 and 2 or 1)] = border
 	end

@@ -14,6 +14,7 @@ return table.freeze{
 	medalapi = require("@self/medalapi");
 	metrics = require("@self/metrics");
 	party = require("@self/party");
+	pattern = require("@self/pattern");
 	pet = require("@self/pet");
 	room = require("@self/room");
 	spool = require("@self/spool");
