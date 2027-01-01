@@ -218,7 +218,7 @@ function pattern.circle(params: {
 	background.Name = "background"
 	background.CFrame = cframe * rotation
 	background.Radius = params.radius
-	background.InnerRadius = params.innerradius
+	background.InnerRadius = math.max(0, params.innerradius)
 	background.Height = pattern.backgroundthickness
 	background.Angle = params.angle
 	background.Color3 = pattern.backgroundcolor
@@ -251,7 +251,7 @@ function pattern.circle(params: {
 	border3.Color3 = pattern.bordercolor
 	border3.Transparency = pattern.bordertransparency
 	border3.Radius = params.radius + halfwidth
-	border3.InnerRadius = params.radius - halfwidth
+	border3.InnerRadius = math.max(0, params.radius - halfwidth)
 	border3.Height = pattern.borderthickness
 	border3.Angle = params.angle
 	border3.Adornee = pattern.adornee
@@ -265,12 +265,13 @@ function pattern.circle(params: {
 	border4.Color3 = pattern.bordercolor
 	border4.Transparency = pattern.bordertransparency
 	border4.Radius = params.innerradius + halfwidth
-	border4.InnerRadius = params.innerradius - halfwidth
+	border4.InnerRadius = math.max(0, params.innerradius - halfwidth)
 	border4.Height = pattern.borderthickness
 	border4.Angle = params.angle
 	border4.Adornee = pattern.adornee
 	border4.Parent = pattern.dst
 
+	border4.Visible = params.innerradius > 0
 	result.border4 = border4
 
 	local fill = Instance.new("CylinderHandleAdornment")
@@ -279,7 +280,7 @@ function pattern.circle(params: {
 	fill.Color3 = pattern.fillcolor
 	fill.Transparency = pattern.filltransparency
 	fill.Radius = params.innerradius + halfwidth
-	fill.InnerRadius = params.innerradius - halfwidth
+	fill.InnerRadius = math.max(0, params.innerradius - halfwidth)
 	fill.Height = pattern.fillthickness
 	fill.Angle = params.angle
 	fill.Adornee = pattern.adornee
@@ -297,11 +298,11 @@ function pattern.circletween(c: typeof(pattern.circle(...)), t: number)
 	local halfwidth = 0.5 * pattern.borderthickness
 
 	;(fill::any).Radius = c.innerradius + halfwidth
-	;(fill::any).InnerRadius = c.innerradius - halfwidth
+	;(fill::any).InnerRadius = math.max(0, c.innerradius - halfwidth)
 
 	tween(fill::any, {
 		Radius = c.radius + halfwidth;
-		InnerRadius = c.radius - halfwidth;
+		InnerRadius = math.max(0, c.radius - halfwidth);
 	}, t)
 end
 
@@ -321,7 +322,7 @@ function pattern.circledraw(c: typeof(pattern.circle(...)), i: number)
 	local drawrotation = pattern.cylindertilt * CFrame.fromOrientation(0, 0, -math.pi/2 + math.rad(-0.5 * c.angle))
 
 	local drawradius = c.radius
-	local drawinnerradius = c.innerradius
+	local drawinnerradius = math.max(0, c.innerradius)
 	local drawradiusprogress = math.lerp(drawinnerradius, drawradius, i)
 
 	background.CFrame = drawcframe * drawrotation
@@ -337,15 +338,15 @@ function pattern.circledraw(c: typeof(pattern.circle(...)), i: number)
 
 	border3.CFrame = drawcframe * drawrotation
 	border3.Radius = c.radius + halfwidth
-	border3.InnerRadius = c.radius - halfwidth
+	border3.InnerRadius = math.max(0, c.radius - halfwidth)
 
 	border4.CFrame = drawcframe * drawrotation
 	border4.Radius = c.innerradius + halfwidth
-	border4.InnerRadius = c.innerradius - halfwidth
+	border4.InnerRadius = math.max(0, c.innerradius - halfwidth)
 
 	fill.CFrame = drawcframe * drawrotation
 	fill.Radius = drawradiusprogress + halfwidth
-	fill.InnerRadius = drawradiusprogress - halfwidth
+	fill.InnerRadius = math.max(0, drawradiusprogress - halfwidth)
 end
 
 function pattern.destroy(p: {[string]: HandleAdornment})
